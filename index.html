@@ -44,10 +44,10 @@ body.swx .hd{opacity:0;transform:translateY(8px)}
 <header class="bar">
   <div class="lft"><div class="brand hd">reefline</div><div class="depth"><b id="gm">0 m</b><span id="gz">Superficie</span></div></div>
   <div class="ctl">
-    <div class="seg" role="group" aria-label="Identidad"><span>Identidad</span>
+    <div class="seg" role="group" aria-label="Logo"><span>Logo</span>
       <button id="b-line" aria-pressed="true" data-set-id="line">La línea</button>
       <button id="b-coral" aria-pressed="false" data-set-id="coral">El coral</button></div>
-    <div class="seg" role="group" aria-label="Tipografía"><span>Tipo</span>
+    <div class="seg" role="group" aria-label="Letra"><span>Letra</span>
       <button id="b-sans" aria-pressed="true" data-set-t="sans">Sofia Sans</button>
       <button id="b-serif" aria-pressed="false" data-set-t="serif">DM Serif</button></div>
   </div>
@@ -92,24 +92,33 @@ main{overflow-x:clip}.s{padding:clamp(48px,8vw,120px) clamp(20px,7vw,140px)}@med
 @keyframes cue{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 </style>
 <style>
-.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,2.6vw,36px);max-width:1100px;margin:clamp(28px,4vw,52px) auto 0}
-.pk-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
-.pk-l{grid-column:1/-1;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.8;font-weight:600}
-.pk{appearance:none;font:inherit;text-align:left;cursor:pointer;border-radius:16px;padding:16px 46px 16px 18px;border:1.5px solid rgba(var(--fg-rgb),.35);background:transparent;color:var(--fg);display:grid;gap:4px;align-content:center;min-width:0;position:relative;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s,box-shadow .3s,color .3s}
+.pickbox{max-width:1100px;margin:clamp(28px,4vw,52px) auto 0;padding:clamp(20px,3vw,34px);border-radius:28px;background:rgba(var(--fg-rgb),.09);border:1.5px solid rgba(var(--fg-rgb),.22)}
+.pk-intro{margin:0 0 clamp(18px,2.4vw,28px);font-size:clamp(19px,2vw,26px);line-height:1.3;max-width:34em}.pk-intro b{font-weight:700}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(22px,2.6vw,38px)}
+.pk-g{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px;align-content:start}.pk-g .pk-l{grid-row:auto}
+.pk-l{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-size:clamp(16px,1.5vw,19px);font-weight:700}
+.pk-l i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pink);color:var(--deep);font-size:17px;font-weight:700;flex:none}
+.pk{appearance:none;font:inherit;text-align:left;cursor:pointer;border-radius:18px;padding:20px 52px 20px 20px;min-height:92px;border:2px solid rgba(var(--fg-rgb),.4);background:transparent;color:var(--fg);display:grid;gap:4px;align-content:center;min-width:0;position:relative;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s,box-shadow .3s,color .3s}
 .pk:hover{transform:translateY(-3px);border-color:var(--fg)}
 .pk[aria-pressed=true]{background:var(--pink);color:var(--deep);border-color:var(--pink);box-shadow:0 14px 26px -16px rgba(1,14,66,.6)}
-.pk b{font-size:17px;font-weight:600}.pk small{font-size:13px;opacity:.75;line-height:1.3}
-.pk::after{content:"";position:absolute;right:16px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:1.5px solid currentColor;opacity:.5;transition:all .3s}
-.pk[aria-pressed=true]::after{border-color:var(--deep);opacity:1;background:radial-gradient(circle,var(--deep) 0 4.5px,transparent 5px)}
+.pk b{font-size:clamp(18px,1.7vw,21px);font-weight:700}.pk small{font-size:14px;opacity:.8;line-height:1.3}
+.pk::after{content:"";position:absolute;right:18px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;border:2px solid currentColor;opacity:.55;transition:all .3s}
+.pk[aria-pressed=true]::after{border-color:var(--deep);opacity:1;background:radial-gradient(circle,var(--deep) 0 6px,transparent 6.5px)}
+.pk-now{margin:clamp(18px,2.4vw,26px) 0 0;padding-top:clamp(14px,2vw,20px);border-top:1.5px solid rgba(var(--fg-rgb),.22);font-size:clamp(16px,1.6vw,19px)}.pk-now b{font-weight:700}.pk-now span{opacity:.75}
+@media (max-width:640px){.pk-g{grid-template-columns:1fr;grid-auto-rows:auto}.pk{padding:16px 50px 16px 18px;min-height:76px}.pk::after{right:16px}}
 </style>
 <div class="stage" id="stage"></div>
+<div class="pickbox">
+<p class="pk-intro"><b>Probalo vos.</b> Elegí un logo y una letra, y toda la página cambia con lo que elegiste.</p>
 <div class="pick" id="pick">
-  <div class="pk-g"><span class="pk-l">1 · Elegí el logo</span>
+  <div class="pk-g"><span class="pk-l"><i>1</i>Elegí el logo</span>
     <button class="pk" data-set-id="line" aria-pressed="true"><b>La línea</b><small>Una línea que es pez</small></button>
     <button class="pk" data-set-id="coral" aria-pressed="false"><b>El coral</b><small>Un coral lleno, de escultura</small></button></div>
-  <div class="pk-g"><span class="pk-l">2 · Elegí la letra</span>
+  <div class="pk-g"><span class="pk-l"><i>2</i>Elegí la letra</span>
     <button class="pk" data-set-t="sans" aria-pressed="true"><b>Sofia Sans</b><small>Condensada, en mayúsculas</small></button>
     <button class="pk" data-set-t="serif" aria-pressed="false"><b>DM Serif</b><small>Itálica, en minúsculas</small></button></div>
+</div>
+<p class="pk-now" id="pknow">Estás viendo: <b id="pk-a">La línea</b> + <b id="pk-b">Sofia Sans</b> <span>· Podés cambiarlo cuando quieras, también desde la barra de arriba.</span></p>
 </div>
 <div class="cap">
   <p class="hd" style="font-family:var(--body);font-weight:400;text-transform:none;font-style:normal;line-height:1.45;letter-spacing:0">Reconectar a las personas con la naturaleza, sobre todo con el mar y los arrecifes. Una marca que ya se lee mar antes de leer el nombre.</p>
@@ -159,7 +168,7 @@ figcaption b::before{content:"";display:inline-block;width:10px;height:10px;bord
 <section id="combos" class="s">
 <style>
 .combos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1200px;gap:14px;margin-top:clamp(24px,3vw,44px)}
-@media (max-width:640px){.combos{grid-template-columns:1fr}.pk-g{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.combos{grid-template-columns:1fr}}
 .cc[aria-pressed=true]{outline:4px solid var(--pink);outline-offset:4px}.cc:hover{transform:translateY(-4px)}.cc{box-shadow:inset 0 0 0 2px rgba(1,14,66,.22)}.cc{--fs:clamp(44px,5.2vw,74px);width:100%;box-sizing:border-box;appearance:none;border:0;border-radius:18px;min-height:clamp(200px,24vw,320px);display:grid;place-items:center;cursor:pointer;position:relative;padding:20px;text-align:center;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;font:inherit}
 
 
@@ -293,6 +302,8 @@ function render(first){
   ['sans','serif'].forEach(function(i){document.getElementById('b-'+i).setAttribute('aria-pressed',String(state.t===i))});
   document.querySelectorAll('.pk[data-set-id]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set-id')===state.id))});
   document.querySelectorAll('.pk[data-set-t]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set-t')===state.t))});
+  document.getElementById('pk-a').textContent=state.id==='line'?'La línea':'El coral';
+  document.getElementById('pk-b').textContent=state.t==='sans'?'Sofia Sans':'DM Serif';
   update(true);
 }
 function set(id,t){

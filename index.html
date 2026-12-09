@@ -91,7 +91,35 @@ main{overflow-x:clip}.s{padding:clamp(48px,8vw,120px) clamp(20px,7vw,140px)}@med
 .cue i{display:block;width:1px;height:34px;background:var(--fg);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
 @keyframes cue{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 </style>
+<style>
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(14px,2vw,28px);max-width:1100px;margin:clamp(28px,4vw,52px) auto 0}
+.pk-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.pk-l{grid-column:1/-1;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.75;font-weight:600}
+.pk{appearance:none;font:inherit;text-align:left;cursor:pointer;border-radius:20px;padding:16px;border:1.5px solid rgba(var(--fg-rgb),.3);background:rgba(var(--fg-rgb),.06);color:var(--fg);display:grid;gap:6px;align-content:start;min-width:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .35s,border-color .35s,box-shadow .35s}
+.pk:hover{transform:translateY(-4px)}
+.pk[aria-pressed=true]{background:var(--pink);color:var(--deep);border-color:var(--pink);box-shadow:0 14px 26px -16px rgba(1,14,66,.6)}
+.pk b{font-size:15px;font-weight:600}.pk small{font-size:13px;opacity:.75;line-height:1.3}
+.pk-prev{display:grid;place-items:center;height:92px;border-radius:12px;background:var(--blue);color:var(--sand);margin-bottom:4px;overflow:hidden;pointer-events:none}
+.pk[data-set-id=coral] .pk-prev{background:var(--sand);color:var(--blue)}
+.pk-prev .lk-in{--fs:22px;--lkc:currentColor;transform:scale(1)}
+.pk-prev .lk-in.coral{--fs:15px}
+.pk-prev .lk-in.coral .cr{width:calc(var(--fs)*3.3)}
+.pk-prev .lk-in .fish{width:100%}
+.pk-prev .lk-in.line{width:120px}
+.pk .aa{font-size:46px;line-height:1;height:92px;display:grid;place-items:center;border-radius:12px;background:rgba(var(--fg-rgb),.1);margin-bottom:4px}
+.pk[aria-pressed=true] .aa{background:rgba(1,14,66,.1)}
+.pk .aa.sans{font-family:var(--sans);font-weight:900;text-transform:none}
+.pk .aa.serif{font-family:var(--serif);font-style:italic}
+</style>
 <div class="stage" id="stage"></div>
+<div class="pick" id="pick">
+  <div class="pk-g"><span class="pk-l">1 · Elegí el logo</span>
+    <button class="pk" data-set-id="line" aria-pressed="true"><span class="pk-prev" data-prev="line"></span><b>La línea</b><small>Una línea que es pez</small></button>
+    <button class="pk" data-set-id="coral" aria-pressed="false"><span class="pk-prev" data-prev="coral"></span><b>El coral</b><small>Un coral lleno, de escultura</small></button></div>
+  <div class="pk-g"><span class="pk-l">2 · Elegí la letra</span>
+    <button class="pk" data-set-t="sans" aria-pressed="true"><span class="aa sans">Aa</span><b>Sofia Sans</b><small>Condensada, en mayúsculas</small></button>
+    <button class="pk" data-set-t="serif" aria-pressed="false"><span class="aa serif">Aa</span><b>DM Serif</b><small>Itálica, en minúsculas</small></button></div>
+</div>
 <div class="cap">
   <p class="hd" style="font-family:var(--body);font-weight:400;text-transform:none;font-style:normal;line-height:1.45;letter-spacing:0">Reconectar a las personas con la naturaleza, sobre todo con el mar y los arrecifes. Una marca que ya se lee mar antes de leer el nombre.</p>
   <span class="note">Concepto de rediseño no oficial para The Reefline. Fotos grandes, tono editorial, otra paleta y otro logo.</span>
@@ -139,21 +167,21 @@ figcaption b::before{content:"";display:inline-block;width:10px;height:10px;bord
 
 <section id="combos" class="s">
 <style>
-.combos{display:grid;grid-template-columns:minmax(0,1fr);max-width:980px;gap:14px;margin-top:clamp(24px,3vw,44px)}
-@media (max-width:640px){.combos{grid-template-columns:1fr}}
-.cc{cursor:default;--fs:clamp(44px,5.2vw,74px);width:100%;box-sizing:border-box;appearance:none;border:0;border-radius:18px;min-height:clamp(260px,32vw,420px);display:grid;place-items:center;cursor:pointer;position:relative;padding:20px;text-align:center;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;font:inherit}
+.combos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1200px;gap:14px;margin-top:clamp(24px,3vw,44px)}
+@media (max-width:640px){.combos{grid-template-columns:1fr}.pk-g{grid-template-columns:1fr 1fr}}
+.cc[aria-pressed=true]{outline:4px solid var(--pink);outline-offset:4px}.cc:hover{transform:translateY(-4px)}.cc{box-shadow:inset 0 0 0 2px rgba(1,14,66,.22)}.cc{--fs:clamp(44px,5.2vw,74px);width:100%;box-sizing:border-box;appearance:none;border:0;border-radius:18px;min-height:clamp(200px,24vw,320px);display:grid;place-items:center;cursor:pointer;position:relative;padding:20px;text-align:center;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;font:inherit}
 
 
 .cc .tag{position:absolute;left:16px;top:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
-.cc .lk-in{--fs:clamp(56px,9vw,120px)}
-.cc .lk-in.coral{--fs:clamp(40px,6vw,76px)}
+.cc .lk-in{--fs:clamp(36px,5.4vw,76px)}
+.cc .lk-in.coral{--fs:clamp(26px,3.6vw,50px)}
 .cc[data-id=line][data-t=sans]{background:var(--blue);--lkc:var(--sand);color:var(--sand)}
 .cc[data-id=line][data-t=serif]{background:var(--pool);--lkc:var(--deep);color:var(--deep)}
 .cc[data-id=coral][data-t=serif]{background:var(--sand);--lkc:var(--blue);color:var(--blue)}
 .cc[data-id=coral][data-t=sans]{background:var(--deep);--lkc:var(--pool);color:var(--pool)}
 </style>
-<h2 class="h2 hd" style="font-size:clamp(54px,9.5vw,150px);margin:0;max-width:11ch">Así firma.</h2>
-<p style="max-width:48ch;opacity:.8;margin:18px 0 0">La combinación que elegiste arriba.</p>
+<h2 class="h2 hd" style="font-size:clamp(54px,9.5vw,150px);margin:0;max-width:11ch">Las cuatro, juntas.</h2>
+<p style="max-width:48ch;opacity:.8;margin:18px 0 0">Tocá una y toda la página cambia. La marcada con rosa es la que estás viendo.</p>
 <div class="combos" id="combo-grid"></div>
 </section>
 
@@ -255,7 +283,7 @@ var combos=[['line','sans','La línea · Sofia Sans'],['line','serif','La línea
 var stage=document.getElementById('stage'), lks={};
 combos.forEach(function(c){var d=document.createElement('div');d.className='lk';d.setAttribute('aria-label','reefline');d.innerHTML=mk(c[0],c[1]);stage.appendChild(d);lks[c[0]+c[1]]=d});
 var cwrap=document.getElementById("combo-grid"), cards={};
-combos.forEach(function(c){var b=document.createElement('button');b.className='cc only-'+c[0]+' ts-'+c[1];b.setAttribute('data-id',c[0]);b.setAttribute('data-t',c[1]);b.setAttribute('aria-pressed','true');b.tabIndex=-1;b.innerHTML='<span class="tag">'+c[2]+'</span>'+mk(c[0],c[1]);cwrap.appendChild(b);cards[c[0]+c[1]]=b});
+combos.forEach(function(c){var b=document.createElement('button');b.className='cc';b.setAttribute('data-id',c[0]);b.setAttribute('data-t',c[1]);b.setAttribute('aria-pressed','true');b.innerHTML='<span class="tag">'+c[2]+'</span>'+mk(c[0],c[1]);cwrap.appendChild(b);cards[c[0]+c[1]]=b});
 function av(host,id,sizes){var h=document.getElementById(host);sizes.forEach(function(s){var d=document.createElement('div');d.className='av';d.style.cssText='width:'+s+'px;height:'+s+'px;background:'+(id==='line'?'var(--blue)':'var(--sand)')+';color:'+(id==='line'?'var(--sand)':'var(--blue)');d.innerHTML=id==='line'?'<svg viewBox="40 40 1190 330" style="width:78%"><path fill="none" stroke="currentColor" stroke-width="'+(s<40?44:30)+'" stroke-linecap="round" stroke-linejoin="round" d="'+PATH_FISH+'"/></svg>':'<svg viewBox="95 156 395 250" style="width:68%"><use href="#coral-sym"/></svg>';h.appendChild(d)});var n=document.createElement('small');n.textContent=id==='line'?'Funciona hasta el tamaño de un favicon.':'Abajo de 48 px conviene usar la silueta.';h.appendChild(n)}
 av('av-line','line',[112,72,44,28]);av('av-coral','coral',[112,72,44,28]);
 
@@ -272,6 +300,9 @@ function render(first){
   Object.keys(cards).forEach(function(k){cards[k].setAttribute('aria-pressed',String(k===state.id+state.t))});
   ['line','coral'].forEach(function(i){document.getElementById('b-'+i).setAttribute('aria-pressed',String(state.id===i))});
   ['sans','serif'].forEach(function(i){document.getElementById('b-'+i).setAttribute('aria-pressed',String(state.t===i))});
+  document.querySelectorAll('.pk[data-set-id]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set-id')===state.id))});
+  document.querySelectorAll('.pk[data-set-t]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set-t')===state.t))});
+  document.querySelectorAll('.pk-prev').forEach(function(p){p.innerHTML=mk(p.getAttribute('data-prev'),state.t)});
   update(true);
 }
 function set(id,t){
@@ -280,6 +311,7 @@ function set(id,t){
   if(typeChanged){body.classList.add('swx');setTimeout(function(){render();setTimeout(function(){body.classList.remove('swx')},40)},230)}
   else render();
 }
+Object.keys(cards).forEach(function(k){var el=cards[k];el.addEventListener('click',function(){set(el.getAttribute('data-id'),el.getAttribute('data-t'));window.scrollTo({top:0,behavior:'smooth'})})});
 document.querySelectorAll('[data-set-id]').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-set-id'),state.t)})});
 document.querySelectorAll('[data-set-t]').forEach(function(b){b.addEventListener('click',function(){set(state.id,b.getAttribute('data-set-t'))})});
 

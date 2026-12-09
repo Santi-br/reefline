@@ -92,33 +92,24 @@ main{overflow-x:clip}.s{padding:clamp(48px,8vw,120px) clamp(20px,7vw,140px)}@med
 @keyframes cue{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 </style>
 <style>
-.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(14px,2vw,28px);max-width:1100px;margin:clamp(28px,4vw,52px) auto 0}
-.pk-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
-.pk-l{grid-column:1/-1;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.75;font-weight:600}
-.pk{appearance:none;font:inherit;text-align:left;cursor:pointer;border-radius:20px;padding:16px;border:1.5px solid rgba(var(--fg-rgb),.3);background:rgba(var(--fg-rgb),.06);color:var(--fg);display:grid;gap:6px;align-content:start;min-width:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .35s,border-color .35s,box-shadow .35s}
-.pk:hover{transform:translateY(-4px)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,2.6vw,36px);max-width:1100px;margin:clamp(28px,4vw,52px) auto 0}
+.pk-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.pk-l{grid-column:1/-1;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.8;font-weight:600}
+.pk{appearance:none;font:inherit;text-align:left;cursor:pointer;border-radius:16px;padding:16px 46px 16px 18px;border:1.5px solid rgba(var(--fg-rgb),.35);background:transparent;color:var(--fg);display:grid;gap:4px;align-content:center;min-width:0;position:relative;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s,box-shadow .3s,color .3s}
+.pk:hover{transform:translateY(-3px);border-color:var(--fg)}
 .pk[aria-pressed=true]{background:var(--pink);color:var(--deep);border-color:var(--pink);box-shadow:0 14px 26px -16px rgba(1,14,66,.6)}
-.pk b{font-size:15px;font-weight:600}.pk small{font-size:13px;opacity:.75;line-height:1.3}
-.pk-prev{display:grid;place-items:center;height:92px;border-radius:12px;background:var(--blue);color:var(--sand);margin-bottom:4px;overflow:hidden;pointer-events:none}
-.pk[data-set-id=coral] .pk-prev{background:var(--sand);color:var(--blue)}
-.pk-prev .lk-in{--fs:22px;--lkc:currentColor;transform:scale(1)}
-.pk-prev .lk-in.coral{--fs:15px}
-.pk-prev .lk-in.coral .cr{width:calc(var(--fs)*3.3)}
-.pk-prev .lk-in .fish{width:100%}
-.pk-prev .lk-in.line{width:120px}
-.pk .aa{font-size:46px;line-height:1;height:92px;display:grid;place-items:center;border-radius:12px;background:rgba(var(--fg-rgb),.1);margin-bottom:4px}
-.pk[aria-pressed=true] .aa{background:rgba(1,14,66,.1)}
-.pk .aa.sans{font-family:var(--sans);font-weight:900;text-transform:none}
-.pk .aa.serif{font-family:var(--serif);font-style:italic}
+.pk b{font-size:17px;font-weight:600}.pk small{font-size:13px;opacity:.75;line-height:1.3}
+.pk::after{content:"";position:absolute;right:16px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:1.5px solid currentColor;opacity:.5;transition:all .3s}
+.pk[aria-pressed=true]::after{border-color:var(--deep);opacity:1;background:radial-gradient(circle,var(--deep) 0 4.5px,transparent 5px)}
 </style>
 <div class="stage" id="stage"></div>
 <div class="pick" id="pick">
   <div class="pk-g"><span class="pk-l">1 · Elegí el logo</span>
-    <button class="pk" data-set-id="line" aria-pressed="true"><span class="pk-prev" data-prev="line"></span><b>La línea</b><small>Una línea que es pez</small></button>
-    <button class="pk" data-set-id="coral" aria-pressed="false"><span class="pk-prev" data-prev="coral"></span><b>El coral</b><small>Un coral lleno, de escultura</small></button></div>
+    <button class="pk" data-set-id="line" aria-pressed="true"><b>La línea</b><small>Una línea que es pez</small></button>
+    <button class="pk" data-set-id="coral" aria-pressed="false"><b>El coral</b><small>Un coral lleno, de escultura</small></button></div>
   <div class="pk-g"><span class="pk-l">2 · Elegí la letra</span>
-    <button class="pk" data-set-t="sans" aria-pressed="true"><span class="aa sans">Aa</span><b>Sofia Sans</b><small>Condensada, en mayúsculas</small></button>
-    <button class="pk" data-set-t="serif" aria-pressed="false"><span class="aa serif">Aa</span><b>DM Serif</b><small>Itálica, en minúsculas</small></button></div>
+    <button class="pk" data-set-t="sans" aria-pressed="true"><b>Sofia Sans</b><small>Condensada, en mayúsculas</small></button>
+    <button class="pk" data-set-t="serif" aria-pressed="false"><b>DM Serif</b><small>Itálica, en minúsculas</small></button></div>
 </div>
 <div class="cap">
   <p class="hd" style="font-family:var(--body);font-weight:400;text-transform:none;font-style:normal;line-height:1.45;letter-spacing:0">Reconectar a las personas con la naturaleza, sobre todo con el mar y los arrecifes. Una marca que ya se lee mar antes de leer el nombre.</p>
@@ -302,7 +293,6 @@ function render(first){
   ['sans','serif'].forEach(function(i){document.getElementById('b-'+i).setAttribute('aria-pressed',String(state.t===i))});
   document.querySelectorAll('.pk[data-set-id]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set-id')===state.id))});
   document.querySelectorAll('.pk[data-set-t]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set-t')===state.t))});
-  document.querySelectorAll('.pk-prev').forEach(function(p){p.innerHTML=mk(p.getAttribute('data-prev'),state.t)});
   update(true);
 }
 function set(id,t){

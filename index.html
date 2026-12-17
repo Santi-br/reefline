@@ -12,7 +12,7 @@
 /* Idea: una inmersión. Al bajar, el fondo cambia de superficie a profundo; la marca cambia en vivo entre cinco logos y dos tipografías. */
 :root{--blue:#035997;--pool:#C0E0F2;--sand:#D8D3C3;--pink:#DEACC8;--deep:#010E42;--bg:#035997;--fg:#D8D3C3;--fg-rgb:216,211,197;--sans:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--serif:"DM Serif Display",Georgia,serif;--body:"Inter Tight",system-ui,sans-serif;color-scheme:dark}
 html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--body);overflow-x:hidden;max-width:100%;position:relative}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--body);overflow-x:clip;max-width:100%;position:relative}
 ::selection{background:var(--pink);color:var(--deep)}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -108,104 +108,101 @@ body:not([data-id=pez]) .only-pez,body:not([data-id=coral]) .only-coral,body:not
 </style>
 
 <main>
-<section id="superficie" class="s hero">
+<section id="superficie" class="hero">
 <style>
 main{overflow-x:clip}.s{padding:clamp(48px,8vw,120px) clamp(20px,7vw,140px)}@media (min-width:901px){.s{padding-left:max(80px,7vw)}}
-.hero{padding-top:clamp(36px,6vw,90px);padding-bottom:clamp(40px,6vw,80px)}
-.stage{display:grid;justify-items:center;align-items:center;min-height:clamp(260px,46vw,560px)}
+.kick{display:flex;align-items:center;gap:10px;margin:0 0 clamp(18px,2.4vw,30px);font:600 12px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.kick::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.kick b{font-weight:600;opacity:1}
+/* portada: un afiche, no una interfaz */
+.hero{position:relative;overflow:clip;min-height:calc(100svh - var(--barh,64px));box-sizing:border-box;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(18px,3vw,34px) clamp(20px,4vw,56px) clamp(22px,3.4vw,44px)}
+@media (min-width:901px){.hero{padding-left:max(80px,6vw)}}
+.hfish{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--fg);overflow:hidden}
+.hfish g{will-change:transform,opacity}
+.hero>*:not(.hfish){position:relative}
+.stage{display:grid;justify-items:center;align-items:center;--avail:max(120px,calc(100svh - var(--barh,64px) - var(--hbot,300px)))}
 .lk{grid-area:1/1;opacity:0;transform:scale(.96);pointer-events:none;will-change:opacity,transform;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .lk.on{opacity:1;transform:none;pointer-events:auto}
-.cap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end;margin-top:clamp(20px,3vw,40px);max-width:1100px;margin-inline:auto}
-.cap p{margin:0;max-width:44ch;font-size:clamp(17px,1.5vw,20px)}
-.cap .note{font-size:13px;opacity:.65;max-width:34ch;letter-spacing:.01em}
-.cue{display:flex;gap:10px;align-items:center;margin:clamp(28px,4vw,56px) auto 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;justify-content:center}
+.stage .hl{width:min(92vw,1480px,calc(var(--avail) / var(--hr,.25)))}
+.lk[data-id=pez]{--hr:.34}.lk[data-id=coral]{--hr:.48}.lk[data-id=car]{--hr:.23}.lk[data-id=mea]{--hr:.15}.lk[data-id=cur]{--hr:.13}
+.hb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,4vw,72px);align-items:end}
+.h1{margin:0;font-size:clamp(36px,4.9vw,84px);max-width:11em}
+[data-t=serif] .h1{font-size:clamp(38px,4.6vw,78px)}
+.hn{display:grid;gap:18px;justify-items:start;max-width:40ch;justify-self:end}
+.hn p{margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.45}
+.hn small{font-size:13px;opacity:.65;line-height:1.4}
+.cue{display:flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
 .cue i{display:block;width:1px;height:34px;background:var(--fg);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
 @keyframes cue{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@media (max-width:760px){.h1{font-size:11.4vw}[data-t=serif] .h1{font-size:10.6vw}.hb{grid-template-columns:1fr;gap:14px}.hn{justify-self:start}.hero{--hbot:330px}.hn p{font-size:15px}.cue{display:none}}
 </style>
-<style>
-.pickbox{max-width:1100px;margin:clamp(28px,4vw,52px) auto 0;padding:clamp(20px,3vw,34px);border-radius:28px;background:rgba(var(--fg-rgb),.09);border:1.5px solid rgba(var(--fg-rgb),.22)}
-.pk-intro{margin:0 0 clamp(18px,2.4vw,28px);font-size:clamp(19px,2vw,26px);line-height:1.3;max-width:34em}.pk-intro b{font-weight:700}
-.pick{display:grid;gap:clamp(22px,2.6vw,34px)}
-.pk-g{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:12px;align-content:start}
-.pk-g.ids{grid-template-columns:repeat(5,minmax(0,1fr))}
-.pk-l{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-size:clamp(16px,1.5vw,19px);font-weight:700}
-.pk-l i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pink);color:var(--deep);font-size:17px;font-weight:700;flex:none}
-.pk{appearance:none;font:inherit;text-align:left;cursor:pointer;border-radius:18px;padding:20px 52px 20px 20px;min-height:92px;border:2px solid rgba(var(--fg-rgb),.4);background:transparent;color:var(--fg);display:grid;gap:4px;align-content:center;min-width:0;position:relative;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s,box-shadow .3s,color .3s}
-.pk:hover{transform:translateY(-3px);border-color:var(--fg)}
-.pk[aria-pressed=true]{background:var(--pink);color:var(--deep);border-color:var(--pink);box-shadow:0 14px 26px -16px rgba(1,14,66,.6)}
-.pk b{font-size:clamp(18px,1.7vw,21px);font-weight:700}.pk small{font-size:14px;opacity:.8;line-height:1.3}
-.pk::after{content:"";position:absolute;right:18px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;border:2px solid currentColor;opacity:.55;transition:all .3s}
-.pk[aria-pressed=true]::after{border-color:var(--deep);opacity:1;background:radial-gradient(circle,var(--deep) 0 6px,transparent 6.5px)}
-.ids .pk{padding:16px 16px 18px;align-content:start}
-.ids .pk::after{top:16px;margin-top:0;right:14px}
-.pk-m{display:block;width:52px;height:52px;margin-bottom:8px}.pk-m svg{display:block;width:100%;height:100%;overflow:visible}
-.pk-now{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin:clamp(18px,2.4vw,26px) 0 0;padding-top:clamp(14px,2vw,20px);border-top:1.5px solid rgba(var(--fg-rgb),.22);font-size:clamp(16px,1.6vw,19px)}.pk-now b{font-weight:700}.pk-now span{opacity:.75}
-.pk-now .lnk{appearance:none;background:none;border:1px solid rgba(var(--fg-rgb),.45);border-radius:99px;color:inherit;font:600 13px/1 var(--body);padding:8px 13px;cursor:pointer;margin-left:auto}
-.pk-now .lnk:hover{border-color:var(--fg)}
-@media (max-width:980px){.pk-g.ids{grid-template-columns:1fr 1fr}.ids .pk:last-child{grid-column:1/-1}}
-@media (max-width:640px){.pk-g{grid-template-columns:1fr;grid-auto-rows:auto}.pk{padding:16px 50px 16px 18px;min-height:76px}.pk::after{right:16px}.ids .pk{padding:14px 14px 16px}.pk-m{width:42px;height:42px}.ids .pk b{font-size:16px}.pk-now .lnk{margin-left:0}}
-</style>
+<svg class="hfish" aria-hidden="true" focusable="false"><g></g></svg>
+<p class="kick"><b>The Reefline · Miami Beach</b></p>
 <div class="stage" id="stage"></div>
-<div class="pickbox">
-<p class="pk-intro"><b>Probalo vos.</b> Elegí uno de los cinco logos y una letra, y toda la página cambia con lo que elegiste.</p>
-<div class="pick" id="pick">
-  <div class="pk-g ids" id="pk-ids"><span class="pk-l"><i>1</i>Elegí el logo</span></div>
-  <div class="pk-g"><span class="pk-l"><i>2</i>Elegí la letra</span>
-    <button class="pk" data-set-t="sans" aria-pressed="true"><b>Sofia Sans</b><small>Condensada, en mayúsculas</small></button>
-    <button class="pk" data-set-t="serif" aria-pressed="false"><b>DM Serif</b><small>Itálica, en minúsculas</small></button></div>
-</div>
-<p class="pk-now" id="pknow"><span style="opacity:1">Estás viendo: <b id="pk-a">Cardumen</b> + <b id="pk-b">Sofia Sans</b></span> <span>Podés cambiarlo cuando quieras, también desde la barra de arriba.</span><button class="lnk" id="lnk" type="button">Copiar link a esta versión</button></p>
-</div>
-<div class="cap">
-  <p class="hd" style="font-family:var(--body);font-weight:400;text-transform:none;font-style:normal;line-height:1.45;letter-spacing:0">Reconectar a las personas con la naturaleza, sobre todo con el mar y los arrecifes. Una marca que ya se lee mar antes de leer el nombre.</p>
-  <span class="note">Concepto de rediseño no oficial para The Reefline. Fotos grandes, tono editorial, otra paleta y cinco logos para elegir.</span>
-</div>
-<div class="cue"><i></i>Bajá</div>
-</section>
-
-<div class="wave" aria-hidden="true"><svg viewBox="0 0 1600 60" preserveAspectRatio="none"><path d="M0 30 C100 6 200 54 300 30 S500 6 600 30 S800 54 900 30 S1100 6 1200 30 S1400 54 1500 30 S1560 22 1600 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-<style>
-.wave{height:60px;overflow:hidden;contain:paint;opacity:.4;color:var(--fg)}
-.wave svg{display:block;width:100%;height:60px}
-</style>
-
-<section id="arrecife" class="s mix">
-<style>
-.mix .h2{font-size:clamp(54px,9.5vw,150px);margin:0 0 clamp(28px,4vw,56px);max-width:12ch}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,5vw,80px)}
-.two h3{margin:0 0 14px;color:var(--pink);opacity:1;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;opacity:.65}
-.two ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
-.two>div{padding:clamp(22px,3vw,36px);border-radius:22px}.two>div:first-child{background:var(--blue);color:var(--sand)}.two>div:last-child{background:var(--deep);color:var(--pool)}.two li{padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent);font-size:clamp(18px,1.7vw,22px);line-height:1.35}
-.two li{position:relative;padding-left:24px}.two li::before{content:"";position:absolute;left:0;top:21px;width:9px;height:9px;border-radius:50%}
-.two>div:first-child li::before{background:var(--pink)}.two>div:last-child li::before{background:var(--pool)}
-.two>div:first-child h3{background:var(--pink);color:var(--deep);display:inline-block;padding:6px 12px;border-radius:99px;opacity:1}
-.two>div:last-child h3{background:var(--sand);color:var(--deep);display:inline-block;padding:6px 12px;border-radius:99px;opacity:1}
-.cc .tag{background:var(--pink);color:var(--deep);opacity:1;padding:6px 12px;border-radius:99px}
-.cc::after{content:"";position:absolute;left:20px;right:20px;bottom:16px;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--blue) 0 20%,var(--pool) 20% 40%,var(--sand) 40% 60%,var(--pink) 60% 80%,var(--deep) 80% 100%);box-shadow:0 0 0 2px rgba(255,255,255,.12)}
-.big{position:relative}.big::after{content:"";position:absolute;left:22px;bottom:20px;width:96px;height:20px;background:radial-gradient(circle at 10px 10px,var(--blue) 0 9px,transparent 10px),radial-gradient(circle at 34px 10px,var(--pool) 0 9px,transparent 10px),radial-gradient(circle at 58px 10px,var(--sand) 0 9px,transparent 10px),radial-gradient(circle at 82px 10px,var(--deep) 0 9px,transparent 10px)}
-figcaption b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--pink);margin-right:10px;vertical-align:-1px}
-.spec{border-top:3px solid var(--pink)!important}
-.two li small{display:block;opacity:.65;font-size:14px;margin-top:4px}
-</style>
-<h2 class="h2 hd">Mismo mar, otra marca.</h2>
-<div class="two">
-  <div><h3>Se queda</h3><ul>
-    <li>Fotos grandes, con aire<small>La imagen manda y la marca acompaña.</small></li>
-    <li>Tono editorial<small>Titulares con carácter, texto corrido sobrio.</small></li>
-    <li>La misión<small>Acercar a la gente al mar y a los arrecifes.</small></li></ul></div>
-  <div><h3>Cambia</h3><ul>
-    <li>La paleta<small>Cinco colores de agua: azul de arrecife, celeste de piscina tropical, arena, rosa de detalle y un azul profundo.</small></li>
-    <li class="only-pez">El logo<small>Una línea de agua que se vuelve pez, en un solo trazo.</small></li><li class="only-coral">El logo<small>Un coral ramificado, lleno, con carácter de escultura.</small></li><li class="only-car">El logo<small>Un cardumen: 67 peces iguales que giran como un solo cuerpo.</small></li><li class="only-mea">El logo<small>Un coral cerebro, sin borde: el contorno lo dibujan sus propias crestas.</small></li><li class="only-cur">El logo<small>Un solo trazo de corriente que entra calmo y se levanta en coral.</small></li>
-    <li class="ts-sans">La tipografía<small>Una condensada negra en mayúsculas, con Inter Tight para leer.</small></li><li class="ts-serif">La tipografía<small>Una serif itálica en minúsculas, con Inter Tight para leer.</small></li></ul></div>
+<div class="hb">
+  <h1 class="h1 hd">Construyendo el arrecife del futuro.</h1>
+  <div class="hn"><p>Esculturas que se hunden frente a Miami Beach para volverse arrecife. Para eso, una marca que se lee mar antes de leer el nombre.</p>
+  <small>Concepto de rediseño no oficial para The Reefline: cinco logos, dos letras, una paleta.</small>
+  <span class="cue"><i></i>Bajá</span></div>
 </div>
 </section>
 
-<section id="combos" class="s">
+<section id="cinco" aria-label="Las cinco marcas, una por una">
+<style>
+#cinco{position:relative;height:460svh}
+.cq{position:sticky;top:var(--barh,64px);height:calc(100svh - var(--barh,64px));overflow:hidden}
+.cq .kick{position:absolute;left:clamp(20px,4vw,56px);top:clamp(16px,2.6vw,30px);margin:0;z-index:2}
+@media (min-width:901px){.cq .kick{left:max(80px,6vw)}}
+.cp{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px);padding:clamp(56px,7vw,90px) clamp(20px,4vw,56px) clamp(56px,6vw,80px);opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s linear .55s}
+@media (min-width:901px){.cp{padding-left:max(80px,6vw)}}
+.cp.on{opacity:1;visibility:visible;transition:opacity .55s ease .1s,visibility 0s}
+.cp-tx{display:grid;gap:clamp(12px,1.6vw,20px);justify-items:start;transform:translateY(24px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cp-art{display:grid;place-items:center;height:100%;min-height:0;transform:scale(.82) rotate(-8deg);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.cp.on .cp-tx,.cp.on .cp-art{transform:none}
+.cp.up .cp-tx{transform:translateY(-24px)}.cp.up .cp-art{transform:scale(1.12) rotate(6deg)}
+.cp-art svg{display:block;width:100%;height:100%;max-height:min(68svh,680px);overflow:visible}
+.cp-art .fp{fill:none;stroke:currentColor;stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
+.cp-n{font:600 13px/1 var(--body);letter-spacing:.16em;opacity:.7}
+.cp-h{margin:0;font-size:clamp(72px,10.5vw,180px)}
+[data-t=serif] .cp-h{font-size:clamp(64px,9.5vw,166px)}
+.cp-tx p{margin:0;max-width:30ch;font-size:clamp(17px,1.5vw,21px);line-height:1.4}
+.cp-b{appearance:none;font:600 14px/1 var(--body);color:var(--fg);background:transparent;border:1.5px solid rgba(var(--fg-rgb),.55);border-radius:99px;padding:12px 18px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.cp-b:hover{border-color:var(--fg)}
+.cp-b[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--deep);cursor:default}
+.cq-p{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(18px,3vw,34px);display:flex;gap:6px;z-index:2}
+.cq-p i{display:block;width:26px;height:3px;border-radius:2px;background:rgba(var(--fg-rgb),.3);transition:background .4s}
+.cq-p i.on{background:var(--pink)}
+@media (max-width:760px){
+ .cp{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:14px;padding-top:52px;padding-bottom:56px}
+ .cp-art{order:-1}.cp-art svg{max-height:40svh}
+ .cp-h{font-size:clamp(64px,21vw,110px)}[data-t=serif] .cp-h{font-size:clamp(58px,18vw,100px)}
+ .cp-tx p{font-size:16px}
+ .cq-p{left:20px;right:auto}
+}
+</style>
+<div class="cq" id="cq"><p class="kick"><b>3 m · Cinco marcas, una por una</b></p><div id="cps"></div><div class="cq-p" id="cqp" aria-hidden="true"></div></div>
+</section>
+
+<section id="mar" class="s">
+<style>
+.h2m{font-size:clamp(54px,9.5vw,150px);margin:0;max-width:12ch}
+.stm{margin:clamp(24px,3.4vw,48px) 0 0;max-width:30ch;font-size:clamp(24px,3.1vw,46px);line-height:1.22;letter-spacing:-.01em}
+.stm u{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:.12em;text-underline-offset:.14em}
+.stm b{font-weight:600}
+</style>
+<p class="kick"><b>10 m · Lo que cambia</b></p>
+<h2 class="h2m hd">Mismo mar, otra marca.</h2>
+<p class="stm">Se quedan las fotos grandes, el tono editorial y la misión: acercar a la gente al mar y a sus arrecifes. <b>Cambian <u>la paleta</u>, <u>el logo</u> y <u>la letra</u>.</b></p>
+</section>
+
+<section id="probalo" class="s">
 <style>
 .combos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1200px;gap:14px;margin-top:clamp(24px,3vw,44px)}
 @media (max-width:640px){.combos{grid-template-columns:1fr}}
-.cc[aria-pressed=true]{outline:4px solid var(--pink);outline-offset:4px}.cc:hover{transform:translateY(-4px)}.cc{box-shadow:inset 0 0 0 2px rgba(1,14,66,.22)}.cc{width:100%;box-sizing:border-box;appearance:none;border:0;border-radius:18px;min-height:clamp(200px,24vw,320px);display:grid;place-items:center;cursor:pointer;position:relative;padding:52px 20px 44px;text-align:center;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;font:inherit}
+.cc{width:100%;box-sizing:border-box;appearance:none;border:0;border-radius:18px;min-height:clamp(200px,24vw,320px);display:grid;place-items:center;cursor:pointer;position:relative;padding:52px 20px 44px;text-align:center;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;font:inherit;box-shadow:inset 0 0 0 2px rgba(1,14,66,.22)}
+.cc[aria-pressed=true]{outline:4px solid var(--pink);outline-offset:4px}.cc:hover{transform:translateY(-4px)}
 .cc .tag{position:absolute;left:16px;top:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.cc[aria-pressed=true] .tag{background:var(--pink);color:var(--deep);padding:6px 12px;border-radius:99px;left:12px;top:10px}
 .cc .hl{width:min(100%,440px)}
 @media (min-width:641px){.combos .cc:last-child{grid-column:1/-1}}
 .cc[data-id=pez][data-t=sans]{background:var(--blue);--lkc:var(--sand);color:var(--sand)}
@@ -218,11 +215,32 @@ figcaption b::before{content:"";display:inline-block;width:10px;height:10px;bord
 .cc[data-id=mea][data-t=serif]{background:var(--deep);--lkc:var(--pool);color:var(--pool)}
 .cc[data-id=cur][data-t=sans]{background:var(--pool);--lkc:var(--deep);color:var(--deep)}
 .cc[data-id=cur][data-t=serif]{background:var(--blue);--lkc:var(--pool);color:var(--pool)}
+.pb-in{max-width:44ch;opacity:.85;margin:18px 0 0;font-size:clamp(17px,1.5vw,20px)}
+.lt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1200px;margin-top:14px}
+.pk{appearance:none;font:inherit;color:var(--fg);background:transparent;border:1.5px solid rgba(var(--fg-rgb),.4);border-radius:18px;padding:20px 22px;min-width:0;cursor:pointer;display:grid;gap:10px;justify-items:start;text-align:left;container-type:inline-size;transition:background .3s,color .3s,border-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.pk:hover{border-color:var(--fg);transform:translateY(-3px)}
+.pk[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pk .wm-s{font-size:16cqi}.pk .wm-f{font-size:15cqi}
+.pk small{font-size:13px;opacity:.75;letter-spacing:.02em}
+.pk-now{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;max-width:1200px;margin:clamp(20px,2.6vw,30px) 0 0;font-size:clamp(16px,1.5vw,19px)}.pk-now b{font-weight:700}
+.pk-now .lnk{appearance:none;background:none;border:1.5px solid rgba(var(--fg-rgb),.5);border-radius:99px;color:inherit;font:600 13px/1 var(--body);padding:10px 15px;cursor:pointer}
+.pk-now .lnk:hover{border-color:var(--fg)}
+@media (max-width:640px){.lt{grid-template-columns:1fr 1fr}.pk{padding:14px 14px 16px}}
+.big{position:relative}.big::after{content:"";position:absolute;left:22px;bottom:20px;width:96px;height:20px;background:radial-gradient(circle at 10px 10px,var(--blue) 0 9px,transparent 10px),radial-gradient(circle at 34px 10px,var(--pool) 0 9px,transparent 10px),radial-gradient(circle at 58px 10px,var(--sand) 0 9px,transparent 10px),radial-gradient(circle at 82px 10px,var(--deep) 0 9px,transparent 10px)}
+figcaption b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--pink);margin-right:10px;vertical-align:-1px}
+.spec{border-top:3px solid var(--pink)!important}
 </style>
-<h2 class="h2 hd" style="font-size:clamp(54px,9.5vw,150px);margin:0;max-width:11ch">Los cinco, juntos.</h2>
-<p style="max-width:48ch;opacity:.8;margin:18px 0 0">Tocá uno y toda la página cambia. El marcado con rosa es el que estás viendo, con la letra que tengas elegida.</p>
+<p class="kick"><b>13 m · Probalo vos</b></p>
+<h2 class="h2m hd">Probalo vos.</h2>
+<p class="pb-in">Tocá una marca y una letra: la página entera se rearma con lo que elegiste.</p>
 <div class="combos" id="combo-grid"></div>
+<div class="lt" role="group" aria-label="Letra">
+  <button class="pk" data-set-t="sans" aria-pressed="true"><span class="wm-s">REEFLINE</span><small>Sofia Sans · condensada, en mayúsculas</small></button>
+  <button class="pk" data-set-t="serif" aria-pressed="false"><span class="wm-f">reefline</span><small>DM Serif · itálica, en minúsculas</small></button>
+</div>
+<p class="pk-now" id="pknow"><span>Estás viendo: <b id="pk-a">Cardumen</b> + <b id="pk-b">Sofia Sans</b></span><button class="lnk" id="lnk" type="button">Copiar link a esta versión</button></p>
 </section>
+
 
 <section id="simbolos" class="s">
 <style>
@@ -255,6 +273,7 @@ figcaption span{font-size:clamp(18px,1.6vw,21px);max-width:40ch}
 .tl-o{aspect-ratio:auto;container-type:normal;padding:24px;min-width:min(200px,100%);min-height:180px;max-width:100%}
 .ob{display:block;max-width:100%}
 </style>
+<p class="kick"><b>17 m · De cerca</b></p>
 <h2 class="h2 hd only-pez" style="font-size:clamp(54px,9.5vw,150px);margin:0;max-width:12ch">Una línea que es pez.</h2><h2 class="h2 hd only-coral" style="font-size:clamp(54px,9.5vw,150px);margin:0;max-width:12ch">Un coral que crece.</h2><h2 class="h2 hd only-car" style="font-size:clamp(54px,9.5vw,150px);margin:0;max-width:12ch">Un cardumen que gira.</h2><h2 class="h2 hd only-mea" style="font-size:clamp(54px,9.5vw,150px);margin:0;max-width:12ch">Un coral sin borde.</h2><h2 class="h2 hd only-cur" style="font-size:clamp(54px,9.5vw,150px);margin:0;max-width:12ch">Una corriente que sube.</h2>
 <div class="sym" id="symwrap"></div>
 </section>
@@ -271,6 +290,7 @@ figcaption span{font-size:clamp(18px,1.6vw,21px);max-width:40ch}
 .abc.b{font-family:var(--serif);font-style:italic}
 .body-s{max-width:56ch;margin:18px 0 0;opacity:.85}
 </style>
+<p class="kick"><b>22 m · La letra</b></p>
 <h2 class="h2 hd ts-sans" style="font-size:clamp(54px,9.5vw,150px);margin:0;max-width:12ch">Una voz condensada.</h2>
 <h2 class="h2 hd ts-serif" style="font-size:clamp(54px,9.5vw,150px);margin:0;max-width:12ch">Una voz con serif.</h2>
 <div class="spec ts-sans"><div class="lab"><span>Sofia Sans Extra Condensed · Black · mayúsculas</span><span>Marca y titulares</span></div>
@@ -292,6 +312,7 @@ figcaption span{font-size:clamp(18px,1.6vw,21px);max-width:40ch}
 .sw:hover em,.sw:focus-visible em{opacity:.75;transform:none}
 @media (max-width:700px){.pal{flex-direction:column;height:auto}.sw{min-height:96px;flex:none}.sw:hover,.sw:focus-visible{transform:none}}
 </style>
+<p class="kick"><b>26 m · La paleta</b></p>
 <h2 class="h2 hd" style="font-size:clamp(54px,9.5vw,150px);margin:0;max-width:12ch">Cinco colores de agua.</h2>
 <div class="pal">
   <button class="sw" style="background:var(--blue);color:var(--sand)" data-hex="#035997"><b>Reef Blue</b><span>#035997</span><em>El color de la marca.</em></button>
@@ -310,8 +331,9 @@ figcaption span{font-size:clamp(18px,1.6vw,21px);max-width:40ch}
 .end p{margin:0 0 12px;max-width:42ch;font-size:clamp(17px,1.5vw,20px)}
 .end small{opacity:.6;font-size:13px;display:block;max-width:44ch}
 </style>
+<p class="kick"><b>30 m · Profundo</b></p>
 <div class="end"><h2 class="h2 hd">Hasta acá llegamos.</h2>
-<div><p>Falta lo que no se dibuja: las fotos, las imágenes de las esculturas y el sitio de verdad. La marca ya está para sostenerlos.</p><small>Concepto sin vínculo oficial con The Reefline. Hecho para explorar un rumbo de marca.</small></div></div>
+<div><p>Falta lo que no se dibuja: las fotos, Heart of Okeanos bajando al agua este diciembre y el sitio de verdad. La marca ya está para sostenerlos.</p><small>Concepto sin vínculo oficial con The Reefline. Hecho para explorar un rumbo de marca.</small></div></div>
 </section>
 </main>
 
@@ -406,17 +428,23 @@ var TS=['sans','serif'],TN={sans:'Sofia Sans',serif:'DM Serif'};
 (function(){var h=location.hash.slice(1);IDS.forEach(function(k){if(new RegExp('(^|&)logo='+SLUG[k]+'(&|$)').test(h))state.id=k});if(/(^|&)letra=serif/.test(h))state.t='serif';})();
 
 /* selectores: barra y "Probalo vos" */
-(function(){var seg=document.getElementById('seg-id'),pk=document.getElementById('pk-ids');
+(function(){var seg=document.getElementById('seg-id');
 IDS.forEach(function(id,i){var x=LOG[id],on=String(id===state.id);var b=document.createElement('button');b.id='b-'+id;b.setAttribute('aria-pressed',on);b.setAttribute('data-set-id',id);b.textContent=x.s;seg.appendChild(b);
-var p=document.createElement('button');p.className='pk';p.setAttribute('data-set-id',id);p.setAttribute('aria-pressed',on);p.innerHTML='<span class="pk-m">'+x.sym(52)+'</span><b>'+(i+1)+' · '+x.n+'</b><small>'+x.d+'</small>';pk.appendChild(p)})})();
+})})();
 
 /* lockups del escenario */
 var stage=document.getElementById('stage'), lks={};
-IDS.forEach(function(id){TS.forEach(function(t){var d=document.createElement('div');d.className='lk';d.setAttribute('role','img');d.setAttribute('aria-label','Reefline, logo '+LOG[id].n+' con '+TN[t]);d.innerHTML='<div class="hl">'+LOG[id].lu(t)+'</div>';stage.appendChild(d);lks[id+t]=d})});
+IDS.forEach(function(id){TS.forEach(function(t){var d=document.createElement('div');d.className='lk';d.setAttribute('data-id',id);d.setAttribute('role','img');d.setAttribute('aria-label','Reefline, logo '+LOG[id].n+' con '+TN[t]);d.innerHTML='<div class="hl">'+LOG[id].lu(t)+'</div>';stage.appendChild(d);lks[id+t]=d})});
 
 /* los cinco, juntos */
 var cwrap=document.getElementById("combo-grid"), cards={}, lastCT='';
 IDS.forEach(function(id){var b=document.createElement('button');b.className='cc';b.setAttribute('data-id',id);b.setAttribute('data-t','sans');b.setAttribute('aria-pressed','false');cwrap.appendChild(b);cards[id]=b});
+/* cinco marcas, una por una */
+var cps=document.getElementById('cps'),cqp=document.getElementById('cqp'),panels=[],ticks=[],lastSeq=-1;
+IDS.forEach(function(id,i){var x=LOG[id],a=document.createElement('article');a.className='cp';a.id='cp-'+id;
+ a.innerHTML='<div class="cp-art" aria-hidden="true">'+x.big().replace(/ id="[^"]*"/g,'')+'</div><div class="cp-tx"><span class="cp-n">0'+(i+1)+' / 05</span><h3 class="cp-h hd">'+x.s+'</h3><p>'+x.h+'</p><button class="cp-b" type="button" data-set-id="'+id+'" aria-pressed="false">Usar este logo</button></div>';
+ cps.appendChild(a);panels.push(a);var k=document.createElement('i');cqp.appendChild(k);ticks.push(k)});
+function setSeq(i){if(i===lastSeq)return;lastSeq=i;panels.forEach(function(p,j){p.classList.toggle('on',j===i);p.classList.toggle('up',j<i);p.setAttribute('aria-hidden',String(j!==i))});ticks.forEach(function(k,j){k.classList.toggle('on',j===i)})}
 function fillCards(){IDS.forEach(function(id){var b=cards[id];b.setAttribute('data-t',state.t);b.setAttribute('aria-label',LOG[id].n+' con '+TN[state.t]);b.innerHTML='<span class="tag">'+LOG[id].n+' · '+TN[state.t]+'</span><div class="hl">'+LOG[id].lu(state.t)+'</div>'})}
 
 /* un bloque por logo */
@@ -448,6 +476,8 @@ function render(){
   TS.forEach(function(i){document.getElementById('b-'+i).setAttribute('aria-pressed',String(state.t===i))});
   document.querySelectorAll('.pk[data-set-id]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set-id')===state.id))});
   document.querySelectorAll('.pk[data-set-t]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set-t')===state.t))});
+  document.querySelectorAll('.cp-b').forEach(function(b){var on=b.getAttribute('data-set-id')===state.id;b.setAttribute('aria-pressed',String(on));b.textContent=on?'Es el que estás viendo':'Usar este logo'});
+  if(HF)HF.geo();
   document.getElementById('pk-a').textContent=LOG[state.id].n;
   document.getElementById('pk-b').textContent=TN[state.t];
   update(true);
@@ -460,20 +490,22 @@ function set(id,t){
   if(typeChanged){body.classList.add('swx');setTimeout(function(){render();setTimeout(function(){body.classList.remove('swx')},40)},230)}
   else render();
 }
-Object.keys(cards).forEach(function(k){var el=cards[k];el.addEventListener('click',function(){set(el.getAttribute('data-id'),state.t);window.scrollTo({top:0,behavior:'smooth'})})});
+Object.keys(cards).forEach(function(k){var el=cards[k];el.addEventListener('click',function(){set(el.getAttribute('data-id'),state.t)})});
 document.querySelectorAll('[data-set-id]').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-set-id'),state.t)})});
 document.querySelectorAll('[data-set-t]').forEach(function(b){b.addEventListener('click',function(){set(state.id,b.getAttribute('data-set-t'))})});
 
 /* color de fondo por profundidad, con suavizado */
 var C={blue:[3,89,151],pool:[192,224,242],sand:[216,211,197],deep:[1,14,66]};
 function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
-var SEC=['superficie','arrecife','combos','simbolos','tipo','paleta','profundo'];
-var COLS={pez:[C.blue,C.pool,C.sand,C.blue,C.pool,C.sand,C.deep],coral:[C.sand,C.pool,C.blue,C.sand,C.pool,C.blue,C.deep],car:[C.blue,C.sand,C.pool,C.sand,C.blue,C.pool,C.deep],mea:[C.pool,C.sand,C.blue,C.pool,C.sand,C.blue,C.deep],cur:[C.blue,C.pool,C.sand,C.pool,C.sand,C.blue,C.deep]};
+var SEC=['superficie','cinco','mar','probalo','simbolos','tipo','paleta','profundo'],DEP=[0,3,10,13,17,22,26,30],SQC=[C.pool,C.blue,C.deep,C.sand,C.blue],BH=64;
+var COLS={pez:[C.blue,0,C.sand,C.pool,C.blue,C.sand,C.deep,C.deep],coral:[C.sand,0,C.pool,C.blue,C.sand,C.blue,C.deep,C.deep],car:[C.blue,0,C.sand,C.pool,C.sand,C.blue,C.deep,C.deep],mea:[C.sand,0,C.pool,C.blue,C.pool,C.blue,C.deep,C.deep],cur:[C.blue,0,C.pool,C.sand,C.pool,C.blue,C.deep,C.deep]};
 function secIdx(){var mid=innerHeight*.5,idx=0;SEC.forEach(function(id,i){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<=mid)idx=i});return idx}
 function lum(c){var f=function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])}
 var cur=null,tgt=null,prog=0,needs=true,moving=true;
 function progress(){var h=document.documentElement.scrollHeight-innerHeight;return h>0?Math.max(0,Math.min(1,scrollY/h)):0}
-function update(force){prog=progress();tgt=COLS[state.id][secIdx()];if(!cur)cur=tgt.slice();needs=true}
+function seqIdx(){var e=document.getElementById('cinco'),r=e.getBoundingClientRect(),h=r.height-(innerHeight-BH);return h>0?Math.max(0,Math.min(4,Math.floor((BH-r.top)/h*5))):0}
+function depthM(){var ref=BH+2,d=0;for(var i=0;i<SEC.length;i++){var e=document.getElementById(SEC[i]),top=e.getBoundingClientRect().top;if(top<=ref){var nx=i+1<SEC.length?document.getElementById(SEC[i+1]).getBoundingClientRect().top:top+e.offsetHeight;d=DEP[i]+((i+1<DEP.length?DEP[i+1]:DEP[i])-DEP[i])*clamp01((ref-top)/Math.max(1,nx-top))}}return prog>.995?30:d}
+function update(force){prog=progress();var si=secIdx(),sq=seqIdx();setSeq(sq);tgt=si===1?SQC[sq]:COLS[state.id][si];if(!cur)cur=tgt.slice();needs=true}
 var lastBg='',lastM=-1;
 function frame(){
   if(tgt&&(needs||moving)){
@@ -485,9 +517,9 @@ function frame(){
       var r=document.documentElement.style;
       r.setProperty('--bg','rgb('+rg+')');r.setProperty('--bg-rgb',rg);
       var fr=fg.map(Math.round).join(',');r.setProperty('--fg','rgb('+fr+')');r.setProperty('--fg-rgb',fr)}
-    var m=Math.round(prog*30);
+    var m=Math.round(depthM());
     if(m!==lastM){lastM=m;document.getElementById('gm').textContent=m+' m';
-      document.getElementById('gz').textContent=m<5?'Superficie':m<14?'Arrecife':m<24?'Talud':'Profundo'}
+      document.getElementById('gz').textContent=m<3?'Superficie':m<12?'Arrecife':m<22?'Talud':'Profundo'}
     var g=document.querySelector('.gauge');document.querySelector('.dot').style.transform='translateY('+(prog*g.clientHeight-4.5)+'px)';
     scrollFx()}
   requestAnimationFrame(frame)}
@@ -499,7 +531,7 @@ function scrollFx(){
   var vh=innerHeight,a=document.getElementById('fig-pez').getBoundingClientRect(),p=ease(clamp01((vh*.92-a.top)/(vh*.6)));fp.style.strokeDashoffset=String(1-p);
   var b=document.getElementById('fig-coral').getBoundingClientRect(),q=ease(clamp01((vh*.92-b.top)/(vh*.7)));crb.style.clipPath='inset('+((1-q)*100)+'% 0 0 0)';
 }
-addEventListener('scroll',function(){update()},{passive:true});addEventListener('resize',function(){update();sp()});function sp(){var h=document.querySelector('.bar').offsetHeight;document.getElementById('barsp').style.height=h+'px'}sp();setTimeout(sp,600);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sp);
+addEventListener('scroll',function(){update()},{passive:true});addEventListener('resize',function(){update();sp()});function sp(){var h=document.querySelector('.bar').offsetHeight;BH=h;document.getElementById('barsp').style.height=h+'px';document.documentElement.style.setProperty('--barh',h+'px');if(HF)HF.geo();update()}sp();setTimeout(sp,600);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sp);
 /* paleta: copiar; link: copiar */
 var toast=document.getElementById('toast'),tt;
 function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1600)}
@@ -507,6 +539,33 @@ function copy(txt,ok,fail){try{navigator.clipboard.writeText(txt).then(function(
 document.querySelectorAll('.sw').forEach(function(s){s.addEventListener('click',function(){var h=s.getAttribute('data-hex');copy(h,'Copiado '+h,h)})});
 document.getElementById('lnk').addEventListener('click',function(){var u=link();try{history.replaceState(null,'',u)}catch(e){}copy(u,'Link copiado','No se pudo copiar: el link quedó en la barra de direcciones')});
 addEventListener('hashchange',function(){var h=location.hash.slice(1),id=state.id,t=state.t;IDS.forEach(function(k){if(new RegExp('(^|&)logo='+SLUG[k]+'(&|$)').test(h))id=k});if(/(^|&)letra=(sans|serif)/.test(h))t=RegExp.$2;if(id!==state.id||t!==state.t)set(id,t)});
+/* el cardumen de la intro vuelve y se queda girando detrás de la portada */
+var HF=(function(){
+ var hero=document.getElementById('superficie'),svg=hero.querySelector('.hfish'),g=svg.querySelector('g');
+ g.innerHTML=FISH.map(function(f){return '<path fill="currentColor" d="'+f.d+'"/>';}).join('');
+ var P=g.children,W=0,H=0,cx=0,cy=0,k=1,phi=0,raf=0,vis=true,mode='rest',t0=-1,last=0,M=[],Rm=0,GH=.17,END=0;
+ FISH.forEach(function(f){if(f.r>Rm)Rm=f.r});
+ function geo(){var r=hero.getBoundingClientRect(),s=stage.getBoundingClientRect();W=r.width;H=r.height;if(!W)return;svg.setAttribute('viewBox','0 0 '+Math.round(W)+' '+Math.round(H));cx=s.left-r.left+s.width/2;cy=s.top-r.top+s.height/2;k=Math.max(Math.min(W*1.02,H*1.2),Math.max(W,H)*.74)/(2*Rm);place()}
+ function place(){g.setAttribute('transform','translate('+cx.toFixed(1)+' '+cy.toFixed(1)+') rotate('+phi.toFixed(2)+') scale('+k.toFixed(3)+')')}
+ function cl(v){return v<0?0:v>1?1:v}function eo(v){v=cl(v);return 1-Math.pow(1-v,3)}function sm(v){v=cl(v);return v*v*(3-2*v)}
+ function prep(){var a=phi*Math.PI/180,c=Math.cos(a),s=Math.sin(a);END=0;
+  M=FISH.map(function(f,i){var xs=f.x*c-f.y*s,ys=f.x*s+f.y*c,side=xs>=0?1:-1,SX=side*(W*.5+24+(i*53%17)*10)+(W/2-cx),SY=ys*k*1.5,lx=(SX*c+SY*s)/k,ly=(-SX*s+SY*c)/k,
+   o={lx:lx,ly:ly,dl:(i*37%11)*32,du:1450+(i*29%13)*45,mv:Math.atan2(f.y-ly,f.x-lx)};if(o.dl+o.du>END)END=o.dl+o.du;return o})}
+ function frame(ts){raf=0;if(t0<0)t0=last=ts;var t=ts-t0,dt=Math.min(.05,(ts-last)/1000);last=ts;
+  if(mode==='in'){phi+=(6+10*(1-sm(t/END)))*dt;
+   for(var i=0;i<P.length;i++){var f=FISH[i],m=M[i],u=(t-m.dl)/m.du,e=eo(u),x=m.lx+(f.x-m.lx)*e,y=m.ly+(f.y-m.ly)*e,d=Math.atan2(Math.sin(m.mv-f.a),Math.cos(m.mv-f.a))*(1-sm((u-.5)/.5));
+    P[i].setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+(d*57.296).toFixed(1)+') translate('+(-f.x)+' '+(-f.y)+')')}
+   g.style.opacity=String(1-(1-GH)*sm((t-END*.55)/(END*.6)));
+   if(t>END*1.15+100){for(var j=0;j<P.length;j++)P[j].removeAttribute('transform');g.style.opacity=String(GH);mode='rest'}}
+  else phi+=6*dt;
+  place();
+  if(mode==='in'||vis)raf=requestAnimationFrame(frame)}
+ function go(){if(!raf&&!reduce&&mode!=='hidden')raf=requestAnimationFrame(frame)}
+ if(window.IntersectionObserver)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){t0=-1;go()}}).observe(hero);
+ return {geo:geo,
+  hide:function(){mode='hidden';cancelAnimationFrame(raf);raf=0;g.style.opacity='0'},
+  start:function(){geo();if(reduce){mode='rest';g.style.opacity=String(GH);return}mode='in';prep();t0=-1;g.style.opacity='1';cancelAnimationFrame(raf);raf=0;go()}};
+})();
 render();update();requestAnimationFrame(frame);
 
 /* intro */
@@ -573,9 +632,10 @@ var INTRO=(function(){
  }
  return {run:run,replay:function(){if(document.getElementById('intro'))return;var b=el();document.body.insertBefore(b,document.body.firstChild);run(b);}};
 })();
-(function(){var b=document.getElementById('intro');if(b)INTRO.run(b);
+(function(){var b=document.getElementById('intro');if(b){HF.hide();INTRO.run(b)}else HF.start();
+ document.addEventListener('rl-intro-end',function(){HF.start()});
  document.addEventListener('rl-intro-end',function(){draw(lks[state.id+state.t])});
- document.getElementById('verintro').addEventListener('click',function(){window.scrollTo({top:0,behavior:'instant'});INTRO.replay();});})();
+ document.getElementById('verintro').addEventListener('click',function(){window.scrollTo({top:0,behavior:'instant'});if(!document.getElementById('intro'))HF.hide();INTRO.replay();});})();
 
 /* movimiento ambiente de cada símbolo, solo mientras está en pantalla */
 (function(){
@@ -589,7 +649,7 @@ var INTRO=(function(){
   cur:function(s){var u=s.querySelector('use');return function(t){u.setAttribute('transform','translate(0 99) skewX('+(3*Math.sin(t*1.05)+.9*Math.sin(t*2.2)).toFixed(2)+') translate(0 -99)');};}};
  function tick(ts){raf=0;on.forEach(function(f){f(ts/1000);});if(on.length)raf=requestAnimationFrame(tick);}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){var f=e.target._amb,i=on.indexOf(f);if(e.isIntersecting){if(i<0)on.push(f);}else if(i>=0)on.splice(i,1);});if(on.length&&!raf)raf=requestAnimationFrame(tick);});
- Object.keys(F).forEach(function(id){var s=document.querySelector('#fig-'+id+' .big svg');if(s){s._amb=F[id](s);io.observe(s);}});
+ Object.keys(F).forEach(function(id){document.querySelectorAll('#fig-'+id+' .big svg,#cp-'+id+' .cp-art svg').forEach(function(s){s._amb=F[id](s);io.observe(s);});});
 })();
 })();
 </script>

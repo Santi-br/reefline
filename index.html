@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reefline, five identities</title>
 <meta name="description" content="An unofficial brand concept for The Reefline, Miami Beach’s underwater sculpture park: five logos, two typefaces, one palette.">
-<meta name="claude:search" content="Presentation page for an unofficial brand redesign of The Reefline, an underwater sculpture park off Miami Beach. Opens with an animated intro where the logos appear and a school of fish opens to reveal the page. Scrolling down, the background goes from the surface to the deep sea. The five logos appear together (fish, coral, school, meander, current), then each one up close with its own animated backdrop. You can switch between two typefaces (black condensed or italic serif) and between English and Spanish. Like an interactive brand book.">
+<meta name="claude:search" content="Presentation page for an unofficial brand redesign of The Reefline, an underwater sculpture park off Miami Beach. Opens with an animated intro where the logos appear and a school of fish opens to reveal the page. Scrolling down, the background goes from the surface to the deep sea. The five logos (fish, coral, school, meander, current) appear one by one as full-screen posters, then together, then each one up close with its own animated backdrop. You can switch between two typefaces (black condensed or italic serif) and between English and Spanish. Like an interactive brand book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@400;600&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap" rel="stylesheet">
@@ -188,6 +188,39 @@ main{overflow-x:clip}.s{padding:clamp(48px,8vw,120px) clamp(20px,7vw,140px)}@med
 .cue i{display:block;width:1px;height:34px;background:var(--fg);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
 @keyframes cue{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 @media (max-width:760px){.h1{font-size:11.4vw}[data-t=serif] .h1{font-size:10.6vw}.hb{grid-template-columns:1fr;gap:14px}.hn{justify-self:start}.hero{--hbot:330px}.hn p{font-size:15px}.cue i{height:26px}}
+/* los cinco afiches: uno por pantalla, con la presencia de la portada */
+.pos{content-visibility:auto;contain-intrinsic-size:auto calc(100svh - var(--barh,64px));--hbot:236px;grid-template-columns:minmax(0,1fr)}
+.pos .stage{grid-template-columns:minmax(0,1fr)}
+.pos .stage .hl{width:min(calc(92vw / var(--ff,1)),1600px,calc(var(--avail) / var(--hr,.25)))}
+.pos .hbg{-webkit-mask-image:linear-gradient(transparent,#000 min(20vh,170px),#000 calc(100% - min(20vh,170px)),transparent);mask-image:linear-gradient(transparent,#000 min(20vh,170px),#000 calc(100% - min(20vh,170px)),transparent)}
+/* el fondo lleva su color fijo: al cambiar --fg no se repinta */
+.pos .pbg{color:#010E42}.pos[data-id=car] .pbg,.pos[data-id=mea] .pbg{color:#D8D3C3}
+.pos .hbl{--o:.14}.pos[data-id=coral] .hbl{--o:.09}.pos[data-id=mea] .hbl{--o:.11}
+.pos:not(.vis) .bi,.pos:not(.vis) .bi>svg{animation-play-state:paused}
+.plk{grid-area:1/1}
+.pn{margin:0;justify-self:end;display:flex;align-items:baseline;gap:.35em;white-space:nowrap}
+.pn b{font-size:clamp(64px,9vw,150px);font-weight:inherit}
+[data-t=sans] .pn b{font-weight:900}
+.pn span{font:600 clamp(14px,1.3vw,18px)/1 var(--body);letter-spacing:.14em;opacity:.75}
+.lu-stk{flex-direction:column}
+.lu-stk>svg{display:block;width:64cqi;height:auto;margin-bottom:.12em;overflow:visible}
+@media (min-width:761px){.plk.stk{display:none!important}}
+@media (max-width:760px){.plk.wide{display:none!important}.pos{--hbot:212px}.pos .hb{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}.pn{flex-direction:column;align-items:flex-end;gap:2px}.pn b{font-size:15vw}.pn span{font-size:12px}}
+/* fondos grandes: el motivo de cada logo a escala de afiche */
+.bpf.x1{top:6%;width:clamp(380px,80vmax,1300px);animation-duration:72s;animation-delay:-20s}
+.bpf.x2{top:56%;width:clamp(240px,46vmax,760px);animation-duration:96s;animation-delay:-70s}
+.bpf.x2 path{stroke-width:34}
+.bco.x1{left:-6%;bottom:-8%;width:clamp(300px,66vmax,1040px)}
+.bco.x2{left:auto;right:-8%;bottom:-6%;width:clamp(200px,40vmax,640px)}.bco.x2>svg{animation-duration:13s;animation-delay:-6s}
+.bsw.x1{right:auto;left:-20%;top:-14%;width:clamp(420px,96vmax,1500px);animation-duration:30s}
+.bsw.x1>svg{animation-duration:90s}
+.bsw.x2{right:-5%;top:auto;bottom:4%;width:clamp(180px,30vmax,480px);animation-duration:22s;animation-delay:-9s}
+.bsw.x2>svg{animation-direction:reverse;animation-duration:56s}
+.bme.x1{right:-14%;top:-10%;width:clamp(360px,82vmax,1280px)}
+.bme.x2{right:auto;top:auto;left:-6%;bottom:-6%;width:clamp(180px,32vmax,500px);animation-duration:19s;animation-delay:-7s}.bme.x2>svg{animation-duration:12s;animation-delay:-4s}
+.bcu.x1{right:-12%;bottom:8%;width:clamp(520px,130vmax,2000px)}
+.bcu.x2{right:auto;bottom:auto;left:-18%;top:10%;width:clamp(340px,80vmax,1240px);animation-duration:23s;animation-delay:-8s}
+.bcu.x2>svg{transform-origin:12% 75%;animation-duration:7.5s;animation-delay:-3s}
 </style>
 <div class="hbg" id="hbg" aria-hidden="true"><svg class="hfish" focusable="false"><g></g></svg></div>
 <p class="kick"><b>The Reefline · Miami Beach</b></p>
@@ -196,13 +229,14 @@ main{overflow-x:clip}.s{padding:clamp(48px,8vw,120px) clamp(20px,7vw,140px)}@med
   <h1 class="h1 hd" data-i18n="h1">Building the reef of the future.</h1>
   <div class="hn"><p data-i18n="hn">Sculptures sunk off Miami Beach to become reef. They need a brand that reads as sea before it reads as a name.</p>
   <small data-i18n="hs">An unofficial redesign concept for The Reefline: five logos, two typefaces, one palette.</small>
-  <a class="cue" href="#cinco"><i></i><span data-i18n="cue">Scroll down and look: there are five.</span></a></div>
+  <a class="cue" href="#p-pez"><i></i><span data-i18n="cue">Scroll down and look: there are five.</span></a></div>
 </div>
 </section>
+<div id="posters"></div>
 
 <section id="cinco" aria-label="The five marks, together" data-i18n-al="c5-al">
 <style>
-#cinco{position:relative;height:330svh}
+#cinco{position:relative;height:150svh}
 .c5{position:sticky;top:var(--barh,64px);height:calc(100svh - var(--barh,64px));overflow:hidden;box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(10px,1.6vw,22px);padding:clamp(16px,2.4vw,30px) clamp(20px,4vw,56px) clamp(16px,2.4vw,30px)}
 @media (min-width:901px){.c5{padding-left:max(80px,6vw)}}
 .c5 .kick{margin:0}
@@ -240,7 +274,7 @@ main{overflow-x:clip}.s{padding:clamp(48px,8vw,120px) clamp(20px,7vw,140px)}@med
 @keyframes aco{from{transform:skewX(-1.9deg) scaleY(.99)}to{transform:skewX(1.9deg) scaleY(1.01)}}
 .amb-off{animation-play-state:paused}
 </style>
-<div class="c5"><div><p class="kick"><b data-i18n="c5-k">3 m · The five</b></p><h2 class="c5-h hd" data-i18n="c5-h">Five ways to say reef.</h2></div><div class="c5-row" id="c5row"></div><p class="c5-f" data-i18n="c5-f">Keep going: one by one, up close, in both typefaces and at every size.</p></div>
+<div class="c5"><div><p class="kick"><b data-i18n="c5-k">6 m · All five</b></p><h2 class="c5-h hd" data-i18n="c5-h">Five ways to say reef.</h2></div><div class="c5-row" id="c5row"></div><p class="c5-f" data-i18n="c5-f">Keep going: one by one, up close, in both typefaces and at every size.</p></div>
 </section>
 
 <section id="mar" class="s">
@@ -257,10 +291,13 @@ main{overflow-x:clip}.s{padding:clamp(48px,8vw,120px) clamp(20px,7vw,140px)}@med
 
 <style>
 .dsec{position:relative}
+/* lo que está lejos de la pantalla no se recalcula cuando cambia el color del agua */
+.dsec{content-visibility:auto;contain-intrinsic-size:auto 1600px}.dsec#d-car,.dsec#d-mea{contain-intrinsic-size:auto 1950px}
+#tipo,#paleta,#profundo{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .dsec>*:not(.dbgw){position:relative}
 .dbgw{position:absolute;inset:0;overflow:clip;pointer-events:none;color:var(--fg);--fd:min(30vh,260px);-webkit-mask-image:linear-gradient(transparent,#000 var(--fd),#000 calc(100% - var(--fd)),transparent);mask-image:linear-gradient(transparent,#000 var(--fd),#000 calc(100% - var(--fd)),transparent)}
 .dbg{position:sticky;top:var(--barh,64px);height:calc(100svh - var(--barh,64px));overflow:hidden}
-.dsec .h2{font-size:clamp(54px,9.5vw,150px);margin:0;max-width:12ch}
+.dsec .h2{font-size:clamp(40px,5.6vw,92px);margin:0;max-width:14ch}
 .big::after{content:"";position:absolute;left:22px;bottom:20px;width:96px;height:20px;background:radial-gradient(circle at 10px 10px,var(--blue) 0 9px,transparent 10px),radial-gradient(circle at 34px 10px,var(--pool) 0 9px,transparent 10px),radial-gradient(circle at 58px 10px,var(--sand) 0 9px,transparent 10px),radial-gradient(circle at 82px 10px,var(--deep) 0 9px,transparent 10px)}
 figcaption b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--pink);margin-right:10px;vertical-align:-1px}
 .sym{display:grid;grid-template-columns:minmax(0,1fr);max-width:980px;margin-top:clamp(28px,4vw,56px)}
@@ -408,7 +445,7 @@ var D={en:{title:'Reefline, five identities',desc:document.querySelector('meta[n
   vi:'Ver intro','seg-t':'Letra','seg-al':'Letra','seg-l':'Idioma',h1:'Construyendo el arrecife del futuro.',
   hn:'Esculturas que se hunden frente a Miami Beach para volverse arrecife. Para eso, una marca que se lee mar antes de leer el nombre.',
   hs:'Concepto de rediseño no oficial para The Reefline: cinco logos, dos letras, una paleta.',cue:'Andá bajando y mirá: son cinco.',
-  'c5-al':'Las cinco marcas, juntas','c5-k':'3 m · Las cinco','c5-h':'Cinco formas de decir arrecife.','c5-f':'Seguí bajando: una por una, de cerca, en las dos letras y en todos los tamaños.',
+  'c5-al':'Las cinco marcas, juntas','c5-k':'6 m · Las cinco','c5-h':'Cinco formas de decir arrecife.','c5-f':'Seguí bajando: una por una, de cerca, en las dos letras y en todos los tamaños.',
   'm-k':'10 m · Lo que cambia','m-h':'Mismo mar, otra marca.','m-p':'Se quedan las fotos grandes, el tono editorial y la misión: acercar a la gente al mar y a sus arrecifes. <b>Cambian <u>la paleta</u>, <u>el logo</u> y <u>la letra</u>.</b>',
   't-k':'22 m · La letra','t-h1':'Una voz condensada.','t-h2':'Una voz con serif.','t-l1':'Sofia Sans Extra Condensed · Black · mayúsculas','t-l2':'DM Serif Display · Italic · minúsculas','t-use':'Marca y titulares',
   't-run':'Un mar que se siente.','t-runb':'un mar que se siente.','t-b1':'Para leer, Inter Tight, 400 y 600. Limpia, no compite con las fotos y deja que la condensada sea quien habla.','t-b2':'Para leer, Inter Tight, 400 y 600. Limpia, no compite con las fotos y deja que la serif itálica sea quien habla.',
@@ -424,8 +461,8 @@ function W(t){return t==='sans'?'<span class="wm-s">REEFLINE</span>':'<span clas
 function wc(t){return t==='sans'?'wm-s':'wm-f';}
 function wt(t){return t==='sans'?'REEFLINE':'reefline';}
 
-(function(){var LT={pez:{en:['Fish','The fish','A single stroke of water that turns into a fish. No eye, no fill: it draws itself and that’s it.','Holds up all the way down to favicon size.'],es:['Pez','El pez','Un solo trazo de agua que se vuelve pez. Sin ojo, sin relleno: se dibuja y listo.','Funciona hasta el tamaño de un favicon.']},coral:{en:['Coral','The coral','A full, branching coral with the presence of a sculpture. It wants medium or large sizes.','Below 48 px the thin branches clog up: better used large.'],es:['Coral','El coral','Un coral ramificado y lleno, con carácter de escultura. Pide tamaño medio o grande.','Abajo de 48 px las ramas finas se empastan: mejor usarlo grande.']},car:{en:['School','The school','One body: '+G.swirl.n+' identical fish turning together, with an empty center and a way out. In the logo, the school swims out of the end of the word.','At small sizes you read the swirl first, then the fish.'],es:['Cardumen','Cardumen','Un solo cuerpo: '+G.swirl.n+' peces iguales que giran juntos, con el centro vacío y una salida. En el logo, el cardumen sale del final de la palabra.','En chico se lee primero el giro y después los peces.']},mea:{en:['Meander','Meander','Brain coral: a soft colony with no edge. The outline is drawn by the ridges themselves.','Up to 64 px it switches to a version with fewer ridges.'],es:['Meandro','Meandro','Coral cerebro: una colonia blanda, sin borde. El contorno lo dibujan las mismas crestas.','Hasta 64 px usa una versión con menos crestas.']},cur:{en:['Current','Current','A single stroke: the current comes in calm and rises into coral.','Up to 32 px it switches to a simplified stroke.'],es:['Corriente','Corriente','Un solo trazo: la corriente entra calma y se levanta en coral.','Hasta 32 px usa una versión simplificada del trazo.']}},TT={"en":{"pez":"A line that is a fish.","coral":"A coral that grows.","car":"A school that turns.","mea":"A coral with no edge.","cur":"A current that rises."},"es":{"pez":"Una línea que es pez.","coral":"Un coral que crece.","car":"Un cardumen que gira.","mea":"Un coral sin borde.","cur":"Una corriente que sube."}},IX={pez:1,coral:2,car:3,mea:4,cur:5},DD={pez:10,coral:13,car:16,mea:19,cur:22},TN={sans:'Sofia Sans',serif:'DM Serif'};
-['en','es'].forEach(function(l){var d=D[l],es=l==='es';Object.keys(LT).forEach(function(id){var a=LT[id][l],i=IX[id];d['s-'+id]=a[0];d['n-'+id]=a[1];d['h-'+id]=a[2];d['av-'+id]=a[3];d['tit-'+id]=TT[l][id];
+(function(){var LT={pez:{en:['Fish','The fish','A single stroke of water that turns into a fish. No eye, no fill: it draws itself and that’s it.','Holds up all the way down to favicon size.'],es:['Pez','El pez','Un solo trazo de agua que se vuelve pez. Sin ojo, sin relleno: se dibuja y listo.','Funciona hasta el tamaño de un favicon.']},coral:{en:['Coral','The coral','A full, branching coral with the presence of a sculpture. It wants medium or large sizes.','Below 48 px the thin branches clog up: better used large.'],es:['Coral','El coral','Un coral ramificado y lleno, con carácter de escultura. Pide tamaño medio o grande.','Abajo de 48 px las ramas finas se empastan: mejor usarlo grande.']},car:{en:['School','The school','One body: '+G.swirl.n+' identical fish turning together, with an empty center and a way out. In the logo, the school swims out of the end of the word.','At small sizes you read the swirl first, then the fish.'],es:['Cardumen','Cardumen','Un solo cuerpo: '+G.swirl.n+' peces iguales que giran juntos, con el centro vacío y una salida. En el logo, el cardumen sale del final de la palabra.','En chico se lee primero el giro y después los peces.']},mea:{en:['Meander','Meander','Brain coral: a soft colony with no edge. The outline is drawn by the ridges themselves.','Up to 64 px it switches to a version with fewer ridges.'],es:['Meandro','Meandro','Coral cerebro: una colonia blanda, sin borde. El contorno lo dibujan las mismas crestas.','Hasta 64 px usa una versión con menos crestas.']},cur:{en:['Current','Current','A single stroke: the current comes in calm and rises into coral.','Up to 32 px it switches to a simplified stroke.'],es:['Corriente','Corriente','Un solo trazo: la corriente entra calma y se levanta en coral.','Hasta 32 px usa una versión simplificada del trazo.']}},TT={"en":{"pez":"A line that becomes a fish.","coral":"A coral that grows.","car":"A school that turns.","mea":"A coral with no edge.","cur":"A current that rises."},"es":{"pez":"Una línea que se vuelve pez.","coral":"Un coral que crece.","car":"Un cardumen que gira.","mea":"Un coral sin borde.","cur":"Una corriente que sube."}},IX={pez:1,coral:2,car:3,mea:4,cur:5},DD={pez:10,coral:13,car:16,mea:19,cur:22},TN={sans:'Sofia Sans',serif:'DM Serif'};
+['en','es'].forEach(function(l){var d=D[l],es=l==='es';Object.keys(LT).forEach(function(id){var a=LT[id][l],i=IX[id];d['s-'+id]=a[0];d['n-'+id]=a[1];d['h-'+id]=a[2];d['av-'+id]=a[3];d['tit-'+id]=TT[l][id];d['up-'+id]=a[1]+(es?', de cerca.':', up close.');
  d['k-'+id]=DD[id]+' m · 0'+i+(es?' de ':' of ')+'05 · '+a[0];d['fc-'+id]='0'+i+' · '+a[1];
  ['sans','serif'].forEach(function(t){d['lk-'+id+t]=es?'Reefline, logo '+a[1]+' con '+TN[t]:'Reefline, '+a[1].replace(/^The /,'the ')+' logo set in '+TN[t]})})})})();
 /* los cinco logos */
@@ -480,7 +517,7 @@ var t5=[];
  f.innerHTML='<div class="t5-art" aria-hidden="true">'+(MK['mk-'+(id==='mea'?'cer':id)]?sv(MK['mk-'+(id==='mea'?'cer':id)],mu('mk-'+(id==='mea'?'cer':id))):x.big().replace(/ id="[^"]*"/g,''))+'</div><figcaption><span class="t5-n">0'+(i+1)+'</span>'+T('s-'+id,'span','class="t5-name hd"')+'</figcaption>';if(id==='car')f.querySelector('svg').setAttribute('viewBox',sq(VB.swirl,.86).join(' '));row.appendChild(f);t5.push(f)})})();
 /* uno por paso: cada umbral de scroll muestra (o esconde) un logo con una entrada corta por tiempo, nunca a medias */
 var n5=-1,c5el=document.getElementById('cinco');
-function five(){var n=5;if(!reduce){var o=BH-c5el.getBoundingClientRect().top,vh=innerHeight;n=0;for(var i=0;i<5;i++)if(o>=(.02+i*.42)*vh)n=i+1;}
+function five(){var n=5;if(!reduce){var o=BH-c5el.getBoundingClientRect().top,vh=innerHeight;n=o>=-.22*vh?5:0;}
  if(n===n5)return;var a=Math.max(0,n5);t5.forEach(function(f,i){var on=i<n;if(on!==f.classList.contains('on')){f.style.transitionDelay=(on&&n5>=0?(i-a)*90:0)+'ms';f.classList.toggle('on',on)}});n5=n;if(AMB)AMB.sync()}
 
 /* cada logo de cerca, uno detrás de otro, con su propio fondo */
@@ -495,11 +532,32 @@ var BGH=(function(){
   coral:bi('bco c1','95 156 395 250',cor)+bi('bco c2','95 156 395 250',corm)+bi('bco c3','95 156 395 250',cor),
   car:bi('bsw s1',swv,'<use href="#swirl-sym"/>')+bi('bsw s2',swv,'<use href="#swirl-sym"/>'),
   mea:bi('bme m1',mev,mu('mk-cer'))+bi('bme m2',mev,mu('mk-cer')),
-  cur:bi('bcu u1',cvb,cu)+bi('bcu u2',cvb,'<g transform="translate(-574 0) scale(-1 1)">'+cu+'</g>')+bi('bcu u3',cvb,cu)};
+  cur:bi('bcu u1',cvb,cu)+bi('bcu u2',cvb,'<g transform="translate(-574 0) scale(-1 1)">'+cu+'</g>')+bi('bcu u3',cvb,cu),
+  X:{pez:bi('bpf x1','40 40 1190 330',fp)+bi('bpf x2','40 40 1190 330',fp),
+   coral:bi('bco x1','95 156 395 250',cor)+bi('bco x2','95 156 395 250',corm),
+   car:bi('bsw x1',swv,'<use href="#swirl-sym"/>')+bi('bsw x2',swv,'<use href="#swirl-sym"/>'),
+   mea:bi('bme x1',mev,mu('mk-cer'))+bi('bme x2',mev,mu('mk-cer')),
+   cur:bi('bcu x1',cvb,cu)+bi('bcu x2',cvb,'<g transform="translate(-574 0) scale(-1 1)">'+cu+'</g>')}};
+})();
+/* los cinco afiches, uno por pantalla */
+var PF={sans:{pez:[.35,.7],coral:[.5,.6],car:[.23,.96],mea:[.16,.82],cur:[.13,.8]},serif:{pez:[.35,.61],coral:[.52,.6],car:[.22,.86],mea:[.14,.69],cur:[.14,.71]}},
+ STK={mea:['mk-cer',{sans:[.57,.7],serif:[.58,.66]}],cur:['mk-cur',{sans:[.46,.7],serif:[.47,.66]}]};
+function pv(a){return '--hr:'+a[0]+';--ff:'+a[1]}
+(function(){var h='';IDS.forEach(function(id,i){var x=LOG[id],k=STK[id],lk='';
+ TS.forEach(function(t){var al=' role="img" data-i18n-al="lk-'+id+t+'" aria-label="'+tx('lk-'+id+t)+'"';
+  lk+='<div class="plk ts-'+t+(k?' wide':'')+'"'+al+' style="'+pv(PF[t][id])+'"><div class="hl">'+x.lu(t)+'</div></div>';
+  if(k)lk+='<div class="plk ts-'+t+' stk"'+al+' style="'+pv(k[1][t])+'"><div class="hl"><div class="lu lu-stk">'+sv(MK[k[0]],mu(k[0]),'class="mk"')+W(t)+'</div></div></div>'});
+ h+='<section id="p-'+id+'" class="hero pos" data-id="'+id+'" aria-labelledby="pt-'+id+'"><div class="hbg pbg" aria-hidden="true"><div class="hbl">'+BGH.X[id]+'</div></div>'+
+  '<p class="kick">'+T('s-'+id,'b')+'</p><div class="stage">'+lk+'</div>'+
+  '<div class="hb">'+T('tit-'+id,'h2','class="h1 hd" id="pt-'+id+'"')+'<p class="pn"><b class="hd">0'+(i+1)+'</b><span>/ 05</span></p></div></section>'});
+ document.getElementById('posters').outerHTML=h;
+ var ps=document.querySelectorAll('.pos');
+ function vl(s){var l=s.querySelectorAll('.plk');for(var j=0;j<l.length;j++)if(l[j].getClientRects().length)return l[j]}
+ if(window.IntersectionObserver){var pio=new IntersectionObserver(function(es){es.forEach(function(e){var s=e.target;s.classList.toggle('vis',e.isIntersecting);if(e.isIntersecting&&e.intersectionRatio>=.3&&!s._dr){s._dr=1;draw(vl(s))}})},{threshold:[0,.3]});ps.forEach(function(s){pio.observe(s)})}else ps.forEach(function(s){s.classList.add('vis')});
 })();
 (function(){var h='';IDS.forEach(function(id,i){var x=LOG[id];
  h+='<section id="d-'+id+'" class="s dsec" aria-labelledby="h-'+id+'"><div class="dbgw" aria-hidden="true"><div class="dbg"><div class="hbl"'+(id==='mea'?' style="--o:.1"':'')+'>'+BGH[id]+'</div></div></div>'+
-  '<p class="kick">'+T('k-'+id,'b')+'</p>'+T('tit-'+id,'h2','class="h2 hd" id="h-'+id+'"')+
+  '<p class="kick">'+T('k-'+id,'b')+'</p>'+T('up-'+id,'h2','class="h2 hd" id="h-'+id+'"')+
   '<div class="sym"><figure id="fig-'+id+'"><div class="big">'+x.big()+'</div>'+
   '<figcaption>'+T('fc-'+id,'b')+T('h-'+id)+'</figcaption>'+
   '<div class="avs" id="av-'+id+'"></div>'+
@@ -546,8 +604,8 @@ document.querySelectorAll('[data-set-l]').forEach(function(b){b.addEventListener
 /* color de fondo por profundidad, con suavizado */
 var C={blue:[3,89,151],pool:[192,224,242],sand:[216,211,197],deep:[1,14,66]};
 function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
-var SEC=['superficie','cinco','mar','d-pez','d-coral','d-car','d-mea','d-cur','tipo','paleta','profundo'],DEP=[0,3,8,10,13,16,19,22,25,28,30],BH=64;
-var COL=[C.blue,C.pool,C.sand,C.blue,C.sand,C.deep,C.pool,C.blue,C.sand,C.deep,C.deep];
+var SEC=['superficie','p-pez','p-coral','p-car','p-mea','p-cur','cinco','mar','d-pez','d-coral','d-car','d-mea','d-cur','tipo','paleta','profundo'],DEP=[0,1,2,3,4,5,6,8,10,13,16,19,22,25,28,30],BH=64;
+var COL=[C.blue,C.pool,C.sand,C.deep,C.blue,C.pool,C.deep,C.sand,C.blue,C.sand,C.deep,C.pool,C.blue,C.sand,C.deep,C.deep];
 function secIdx(){var mid=innerHeight*.5,idx=0;SEC.forEach(function(id,i){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<=mid)idx=i});return idx}
 function lum(c){var f=function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])}
 var prog=0,needs=true,raf5=0,ci=-1,fgK='',fgTm=0,sea=document.getElementById('sea'),dot=document.querySelector('.dot'),gauge=document.querySelector('.gauge'),gH=0;
@@ -567,10 +625,13 @@ function frame(){raf5=0;if(!needs)return;needs=false;
 /* dibujo ligado al scroll: el pez se traza, el coral crece */
 function clamp01(x){return Math.max(0,Math.min(1,x))}
 function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
-var fp=document.getElementById('fp'),crb=document.getElementById('crb'),fpe=document.getElementById('fig-pez'),fce=document.getElementById('fig-coral'),lp=-1,lq=-1;
+var fp=document.getElementById('fp'),crb=document.getElementById('crb'),fpe=document.getElementById('fig-pez'),fce=document.getElementById('fig-coral'),dpe=document.getElementById('d-pez'),dce=document.getElementById('d-coral'),lp=-1,lq=-1;
 function scrollFx(){
-  var vh=innerHeight,a=fpe.getBoundingClientRect().top,b=fce.getBoundingClientRect().top,p=ease(clamp01((vh*.92-a)/(vh*.6))),q=ease(clamp01((vh*.92-b)/(vh*.7)));
+  var vh=innerHeight,p=lp,q=lq,sa=dpe.getBoundingClientRect(),sb=dce.getBoundingClientRect();
   five();
+  /* solo se mide la figura cuando su sección está cerca (las lejanas no se renderizan) */
+  if(sa.top<vh*1.5&&sa.bottom>-vh*.5)p=ease(clamp01((vh*.92-fpe.getBoundingClientRect().top)/(vh*.6)));else p=sa.top>0?0:1;
+  if(sb.top<vh*1.5&&sb.bottom>-vh*.5)q=ease(clamp01((vh*.92-fce.getBoundingClientRect().top)/(vh*.7)));else q=sb.top>0?0:1;
   p=Math.round(p*1000)/1000;q=Math.round(q*1000)/1000;
   if(p!==lp){lp=p;fp.style.strokeDashoffset=String(1-p)}
   if(q!==lq){lq=q;crb.style.clipPath='inset('+((1-q)*100).toFixed(1)+'% 0 0 0)'}
